@@ -6,7 +6,8 @@ Imported Python/Streamlit prototype. Keep the existing single-app structure and 
 
 - Python 3.11; dependencies are in `requirements.txt`.
 - Use the **Start application** workflow / Run button.
-- Command: `python -m streamlit run app.py --server.port 5000 --server.address 0.0.0.0 --server.headless true`.
+- Command: `python -m streamlit run app.py --server.port 5000 --server.address 0.0.0.0 --server.headless true --browser.serverAddress "$REPLIT_DEV_DOMAIN" --browser.serverPort 443`.
+- Keep the browser address flags: they allow the Replit preview origin without disabling Streamlit's security protections.
 - Open Preview to use the app.
 - Set passwords in Replit Secrets: `REVIEWER_PW` for `reviewer1`, `AUDITOR_PW` for `auditor1`, and `ADMIN_PW` for `admin1`. Do not commit passwords or invent default credentials.
 - Optional local Streamlit secrets override environment-based users; see `.streamlit/secrets.toml.example`.
