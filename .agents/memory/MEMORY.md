@@ -1,0 +1,1 @@
+- [Publishing scope](publishing-scope.md) — Temporary demo with SQLite; new repository must be private.
