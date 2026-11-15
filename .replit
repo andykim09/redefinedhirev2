@@ -1,11 +1,44 @@
 run = "streamlit run app.py --server.port 8080 --server.address 0.0.0.0 --server.headless true"
 language = "python3"
 entrypoint = "app.py"
+modules = ["python-3.11"]
 
 [deployment]
 run = ["sh", "-c", "streamlit run app.py --server.port 8080 --server.address 0.0.0.0 --server.headless true"]
 deploymentTarget = "cloudrun"
 
 [[ports]]
+localPort = 5000
+externalPort = 5000
+
+[[ports]]
 localPort = 8080
 externalPort = 80
+
+[nix]
+channel = "stable-25_05"
+packages = ["glibcLocales"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python -m streamlit run app.py --server.port 5000 --server.address 0.0.0.0 --server.headless true --browser.serverAddress \"$REPLIT_DEV_DOMAIN\" --browser.serverPort 443"
+waitForPort = 5000

@@ -1,2 +1,5 @@
 secrets.toml
 *.db
+.pythonlibs/
+__pycache__/
+*.py[cod]
