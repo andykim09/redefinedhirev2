@@ -10,6 +10,7 @@ Imported Python/Streamlit prototype. Keep the existing single-app structure and 
 - Keep the browser address flags: they allow the Replit preview origin without disabling Streamlit's security protections.
 - Open Preview to use the app.
 - Set passwords in Replit Secrets: `REVIEWER_PW` for `reviewer1`, `AUDITOR_PW` for `auditor1`, and `ADMIN_PW` for `admin1`. Do not commit passwords or invent default credentials.
+- Theme and toolbar settings are in `.streamlit/config.toml`.
 - Optional local Streamlit secrets override environment-based users; see `.streamlit/secrets.toml.example`.
 
 ## Storage and limits
